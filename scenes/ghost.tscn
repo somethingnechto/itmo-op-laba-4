@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://s08bb4v2rxbx"]
+
+[ext_resource type="Script" uid="uid://dry5u00h1qi05" path="res://scripts/Ghost.cs" id="1_t76o2"]
+[ext_resource type="Shader" uid="uid://dvihbxiyubtpl" path="res://resources/ghost.gdshader" id="2_l5lq6"]
+[ext_resource type="Script" uid="uid://bu0e0181yulq7" path="res://scripts/components/VisibilityComponent.cs" id="3_veat2"]
+[ext_resource type="Script" uid="uid://dymypmrspuxbt" path="res://scripts/components/MoveComponent.cs" id="4_5mfnq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fd1hh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_myoks"]
+render_priority = 0
+shader = ExtResource("2_l5lq6")
+shader_parameter/rainbow_speed = 2.5
+shader_parameter/wobble_speed = 5.0
+shader_parameter/wobble_amount = 0.08
+shader_parameter/fresnel_power = 2.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fd1hh"]
+radius = 0.5800781
+height = 2.251709
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fd1hh"]
+radius = 5.449376
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_myoks"]
+radius = 1.0805846
+
+[node name="Ghost" type="CharacterBody3D" unique_id=446258617 node_paths=PackedStringArray("_moveComponent", "_visibilityComponent", "_attackArea", "_meshInstance")]
+collision_mask = 0
+script = ExtResource("1_t76o2")
+_moveComponent = NodePath("MoveComponent")
+_visibilityComponent = NodePath("VisibilityComponent")
+_attackArea = NodePath("AttackArea")
+_meshInstance = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=395860252]
+mesh = SubResource("CapsuleMesh_fd1hh")
+surface_material_override/0 = SubResource("ShaderMaterial_myoks")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=868441405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0072021484, 0)
+shape = SubResource("CapsuleShape3D_fd1hh")
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=216274342 node_paths=PackedStringArray("_lineOfSightRay")]
+collision_mask = 3
+script = ExtResource("3_veat2")
+_lineOfSightRay = NodePath("RayCast3D")
+metadata/_custom_type_script = "uid://bu0e0181yulq7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=2061298643]
+shape = SubResource("SphereShape3D_fd1hh")
+debug_color = Color(0.600512, 0.53782016, 0.22754416, 0.41960785)
+
+[node name="RayCast3D" type="RayCast3D" parent="VisibilityComponent" unique_id=538739741]
+collision_mask = 3
+debug_shape_custom_color = Color(0, 1, 0, 1)
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=1990704008]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1205408854]
+shape = SubResource("SphereShape3D_myoks")
+debug_color = Color(0.6370349, 0.34096333, 1, 0.41960785)
+
+[node name="MoveComponent" type="Node" parent="." unique_id=1855322189]
+script = ExtResource("4_5mfnq")
+_speed = 1.0
+metadata/_custom_type_script = "uid://dymypmrspuxbt"

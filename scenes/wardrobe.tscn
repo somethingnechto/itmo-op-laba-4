@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cqvoggi481yxn"]
+
+[ext_resource type="Script" uid="uid://hgonde7apmko" path="res://scripts/Wardrobe.cs" id="1_31rhj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fd1hh"]
+size = Vector3(0.67, 1.5, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_myoks"]
+albedo_color = Color(0.5529412, 0.4, 0.26666668, 1)
+metallic_specular = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fd1hh"]
+size = Vector3(0.784317, 1.5835571, 0.44628906)
+
+[node name="Wardrobe" type="StaticBody3D" unique_id=89254439 node_paths=PackedStringArray("_hidePoint", "_exitPoint", "_exitHintLayer")]
+script = ExtResource("1_31rhj")
+_hidePoint = NodePath("HidePoint")
+_exitPoint = NodePath("ExitPoint")
+_exitHintLayer = NodePath("CanvasLayer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1315877043]
+mesh = SubResource("BoxMesh_fd1hh")
+surface_material_override/0 = SubResource("StandardMaterial3D_myoks")
+
+[node name="Label3D" type="Label3D" parent="MeshInstance3D" unique_id=1111104691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1526621)
+text = "ЭТО 
+ШКАФ!!!!"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=509978841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020828247, 0.014007568, -0.010253906)
+shape = SubResource("BoxShape3D_fd1hh")
+
+[node name="HidePoint" type="Marker3D" parent="." unique_id=1066823899]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.75, 0)
+
+[node name="ExitPoint" type="Marker3D" parent="." unique_id=1372635692]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.75, 0.67)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378030074]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=577984763]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Нажмите 'E', чтобы выйти"

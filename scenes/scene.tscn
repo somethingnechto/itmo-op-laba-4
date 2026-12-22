@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://j6rjbh68rupx" path="res://scenes/Furniture.tscn" id="4_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/note.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/book.tscn" id="6_t7and"]
+[ext_resource type="PackedScene" uid="uid://cqvoggi481yxn" path="res://scenes/wardrobe.tscn" id="7_7182s"]
+[ext_resource type="PackedScene" uid="uid://clydmo7arsbm8" path="res://scenes/bed.tscn" id="8_tpwpp"]
+[ext_resource type="Texture2D" uid="uid://4s8umugr3i3y" path="res://resources/aero.jpg" id="9_tpwpp"]
+[ext_resource type="PackedScene" uid="uid://s08bb4v2rxbx" path="res://scenes/ghost.tscn" id="10_7ftgl"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rwd7f"]
+panorama = ExtResource("9_tpwpp")
+
+[sub_resource type="Sky" id="Sky_myoks"]
+sky_material = SubResource("PanoramaSkyMaterial_rwd7f")
+
+[sub_resource type="Environment" id="Environment_fd1hh"]
+background_mode = 2
+sky = SubResource("Sky_myoks")
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+fog_depth_curve = 2.5491216
+fog_depth_begin = 2.0
+fog_depth_end = 10.0
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708248, -0.073009014, -1.6258364)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.196, -0.073, 8.515)
+
+[node name="Door" parent="Apartment" unique_id=1234180736 instance=ExtResource("3_4msxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.1448721, 3.439405)
+
+[node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.13929346, 5.0956354)
+
+[node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
+
+[node name="Furniture" parent="Apartment" unique_id=1982751409 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 6.3265996, 0.026056767, -1.2105582)
+
+[node name="Furniture2" parent="Apartment" unique_id=651968728 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-0.036882218, 0, -0.19656985, 0, 0.2, 0, 0.19656985, 0, -0.036882218, 3.9719324, 0.36478883, -1.4558897)
+
+[node name="Furniture3" parent="Apartment" unique_id=1459131836 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(0.019627795, 0, -0.19903456, 0, 0.2, 0, 0.19903456, 0, 0.019627795, 3.9489617, 0.026056767, -1.4797435)
+
+[node name="Furniture4" parent="Apartment" unique_id=1352633863 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 5.0361643, 0.026056767, -1.9679984)
+
+[node name="Book" parent="Apartment" unique_id=949358652 instance=ExtResource("6_t7and")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.670326, 0.9045691, -0.24308029)
+
+[node name="Notes" type="Node" parent="Apartment" unique_id=98567963]
+
+[node name="Note" parent="Apartment/Notes" unique_id=2055014353 instance=ExtResource("5_gjmho")]
+transform = Transform3D(-0.651973, 0.10544564, 0.75087446, -0.73835206, -0.3136211, -0.597058, 0.17253289, -0.9436753, 0.28232852, 3.5059235, 1.205124, 0.2020792)
+
+[node name="Note2" parent="Apartment/Notes" unique_id=393740053 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0.08184526, -0.99664503, 0, -0.97864395, -0.080367, -0.18920138, 0.18856663, 0.015485236, -0.9819383, 7.4298406, 1.1550319, -1.6044096)
+
+[node name="Note3" parent="Apartment/Notes" unique_id=2101254784 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.480006, 0.58485985, 2.6582603)
+
+[node name="Note4" parent="Apartment/Notes" unique_id=1815708496 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, -0.0007958849, 0.9999997, 0, -0.9999997, -0.0007958849, 5.6243825, 1.1578075, 7.7612586)
+_text = "анастасия алексеевна очень крутой преподаватель!!!"
+
+[node name="Note5" parent="Apartment/Notes" unique_id=2110448176 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.175968, 0.88480526, 6.9939194)
+
+[node name="Note6" parent="Apartment/Notes" unique_id=1586749083 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.55662, 0.5848693, 4.090685)
+
+[node name="Note7" parent="Apartment/Notes" unique_id=753123804 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5992913, 0.58486855, 8.378801)
+
+[node name="Note8" parent="Apartment/Notes" unique_id=1696667317 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66140044, 0.5848592, -2.5824428)
+
+[node name="Wardrobe" parent="Apartment" unique_id=89254439 instance=ExtResource("7_7182s")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0.94310904, 0.67700016, 6.2385116)
+
+[node name="Bed" parent="Apartment" unique_id=1478927961 instance=ExtResource("8_tpwpp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.314564, -0.07299924, 3.8655252)
+
+[node name="Wardrobe2" parent="Apartment" unique_id=864897659 instance=ExtResource("7_7182s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.356086, 0.67700076, 3.6508408)
+
+[node name="Bed2" parent="Apartment" unique_id=636916473 instance=ExtResource("8_tpwpp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.1595758, -0.073008664, 3.149043)
+
+[node name="Bed3" parent="Apartment" unique_id=58278733 instance=ExtResource("8_tpwpp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.54350483, -0.073008545, 3.1368463)
+
+[node name="Bed4" parent="Apartment" unique_id=1040333309 instance=ExtResource("8_tpwpp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.308338, -0.07300854, 3.0770717)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1942478360]
+environment = SubResource("Environment_fd1hh")
+
+[node name="PatrolPoints" type="Node" parent="." unique_id=1482496666]
+
+[node name="Marker3D" type="Marker3D" parent="PatrolPoints" unique_id=601947362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.827093, -0.023353279, 8.573225)
+
+[node name="Marker3D2" type="Marker3D" parent="PatrolPoints" unique_id=71552376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.379955, -0.023353219, 6.433827)
+
+[node name="Marker3D3" type="Marker3D" parent="PatrolPoints" unique_id=1737622413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.472073, -0.023353219, 0.3814612)
+
+[node name="Marker3D4" type="Marker3D" parent="PatrolPoints" unique_id=1848656099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1637783, -0.023353219, -1.6749401)
+
+[node name="Marker3D5" type="Marker3D" parent="PatrolPoints" unique_id=945075734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48624468, -0.023353219, 1.5927916)
+
+[node name="Marker3D6" type="Marker3D" parent="PatrolPoints" unique_id=921455850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4355073, -0.023353219, 4.0655994)
+
+[node name="Ghost" parent="." unique_id=446258617 node_paths=PackedStringArray("_patrolPoints") instance=ExtResource("10_7ftgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7006683, 0.9269911, 8.475691)
+_patrolPoints = [NodePath("../PatrolPoints/Marker3D"), NodePath("../PatrolPoints/Marker3D2"), NodePath("../PatrolPoints/Marker3D3"), NodePath("../PatrolPoints/Marker3D4"), NodePath("../PatrolPoints/Marker3D5"), NodePath("../PatrolPoints/Marker3D6")]

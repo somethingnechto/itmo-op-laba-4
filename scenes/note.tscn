@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://3py41yo5r2kj"]
+
+[ext_resource type="Script" uid="uid://dgwqfnivberg4" path="res://scripts/Note.cs" id="1_1bnk6"]
+[ext_resource type="PackedScene" uid="uid://dwm6ryffsljb8" path="res://resources/note/Note.glb" id="1_t3yvt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t3yvt"]
+radius = 0.27528796
+
+[node name="Note" type="StaticBody3D" unique_id=393740053 node_paths=PackedStringArray("_canvasLayer")]
+script = ExtResource("1_1bnk6")
+_text = "фздесь текст на записке"
+_canvasLayer = NodePath("CanvasLayer")
+metadata/_custom_type_script = "uid://dgwqfnivberg4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1603943437]
+shape = SubResource("SphereShape3D_t3yvt")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1163072076 instance=ExtResource("1_t3yvt")]
+transform = Transform3D(-4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1759255970]
+layer = 2
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1939842951]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1980226211]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -250.0
+offset_right = 125.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.8914243, 0.73353446, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/ColorRect" unique_id=999464380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.39215687, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+scroll_active = false

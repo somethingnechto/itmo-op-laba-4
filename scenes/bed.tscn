@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://clydmo7arsbm8"]
+
+[ext_resource type="Script" uid="uid://bq6onqwfrdvw" path="res://scripts/Bed.cs" id="1_akt7f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fd1hh"]
+size = Vector3(1.5, 0.2, 0.67)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7h5iq"]
+albedo_color = Color(0.627451, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_myoks"]
+size = Vector3(0.1, 0.4, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4cotb"]
+albedo_color = Color(0.5529412, 0.4, 0.26666668, 1)
+metallic_specular = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fd1hh"]
+size = Vector3(1.9423828, 0.65197754, 0.8734741)
+
+[node name="Bed" type="StaticBody3D" unique_id=1478927961 node_paths=PackedStringArray("_hidePoint", "_exitPoint", "_exitHintLayer")]
+script = ExtResource("1_akt7f")
+_hidePoint = NodePath("HidePoint")
+_exitPoint = NodePath("ExitPoint")
+_underBedCameraHeight = 0.0
+_underBedCameraPitchDeg = 20.0
+_exitHintLayer = NodePath("CanvasLayer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1710422677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50148046, 0)
+mesh = SubResource("BoxMesh_fd1hh")
+surface_material_override/0 = SubResource("StandardMaterial3D_7h5iq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1237300483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.3, 0.285)
+mesh = SubResource("BoxMesh_myoks")
+surface_material_override/0 = SubResource("StandardMaterial3D_4cotb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1765621544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.3, -0.285)
+mesh = SubResource("BoxMesh_myoks")
+surface_material_override/0 = SubResource("StandardMaterial3D_4cotb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2011720954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.3, 0.285)
+mesh = SubResource("BoxMesh_myoks")
+surface_material_override/0 = SubResource("StandardMaterial3D_4cotb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MeshInstance3D" unique_id=113718392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.3, -0.285)
+mesh = SubResource("BoxMesh_myoks")
+surface_material_override/0 = SubResource("StandardMaterial3D_4cotb")
+
+[node name="Label3D" type="Label3D" parent="MeshInstance3D" unique_id=1529327409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17458603, 0)
+text = "кроватттьь"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=914917411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004940629, 0.22735596, 0.028961182)
+shape = SubResource("BoxShape3D_fd1hh")
+
+[node name="ExitPoint" type="Marker3D" parent="." unique_id=1864771510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.967)
+
+[node name="HidePoint" type="Marker3D" parent="." unique_id=1007883429]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1223180898]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=63672079]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Нажмите 'E', чтобы выйти"
